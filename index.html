@@ -120,6 +120,7 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 .tree-wrap svg .halo{fill:none;stroke:var(--gold-2);stroke-width:14;opacity:0;pointer-events:none;transition:opacity .12s}
 .tree-wrap svg g.nd.on .halo{opacity:.95}
 .tree-wrap svg g.nd.on .ico{filter:brightness(1.35)}
+.tree-wrap svg .alt{font:700 64px Georgia,serif;fill:var(--gold-2);stroke:#000;stroke-width:14px;paint-order:stroke;text-anchor:middle;pointer-events:none}
 /* the tooltip holds the node card and, for a node that grants a skill, the skill's own card beside or under it */
 .tip{position:absolute;z-index:9;display:flex;gap:6px;align-items:flex-start;pointer-events:none;opacity:0;transform:translateY(4px);
   transition:opacity .12s ease,transform .12s ease}
@@ -1155,8 +1156,20 @@ function renderTree(c){
   (tree.deco||[]).forEach(function(d){   // the ornament in the middle of a Path of Exile panel
     svg.appendChild(el("image", {x:d.x, y:d.y, width:d.w, height:d.h, href:assetUrl("ui","middle.webp"), style:"pointer-events:none"}));
   });
+  const stacks = {}, spot = function(n){ return Math.round((n.x + n.w/2)/10) + "," + Math.round((n.y + n.h/2)/10); };
+  nodes.forEach(function(n, i){ (stacks[spot(n)] = stacks[spot(n)] || []).push(i); });
+  const grps = [], badges = [];
+  let layer = 0;
+  const applyLayer = function(){
+    nodes.forEach(function(n, i){
+      const s = stacks[spot(n)];
+      grps[i].style.display = s.indexOf(i) === layer % s.length ? "" : "none";
+      if(badges[i]) badges[i].textContent = (layer % s.length + 1) + "/" + s.length;
+    });
+  };
   nodes.forEach(function(n,i){
     const cx = n.x + n.w/2, cy = n.y + n.h/2, F = n.f;
+    const stack = stacks[spot(n)];
     const grp = el("g", {class:"nd"});
     const clip = el("clipPath", {id:"clip"+i});
     clip.appendChild(el("circle", {cx:cx, cy:cy, r:n.w/2}));
@@ -1164,14 +1177,26 @@ function renderTree(c){
     grp.appendChild(el("image", {class:"ico", x:n.x, y:n.y, width:n.w, height:n.h, href:assetUrl("nodes", n.i), "clip-path":"url(#clip"+i+")"}));
     grp.appendChild(el("circle", {class:"halo", cx:cx, cy:cy, r:n.w/2 + 8}));
     grp.appendChild(el("image", {x:cx-F/2, y:cy-F/2, width:F, height:F, href:assetUrl("ui", "frame-"+(n.b?"large":"small")+".webp"), style:"pointer-events:none"}));
+    if(stack.length > 1){
+      badges[i] = el("text", {class:"alt", x:cx, y:cy + F/2 + 44});
+      grp.appendChild(badges[i]);
+    }
     const hit = el("circle", {class:"hit", cx:cx, cy:cy, r:n.w/2 + 14});
     grp.appendChild(hit);
     const show = function(){ showTip(grp, hit, tree.t[n.t], c); };
+    grp.show = show;
     hit.addEventListener("mouseenter", show);
     hit.addEventListener("mouseleave", hideTip);
-    hit.addEventListener("click", function(e){ e.stopPropagation(); grp.classList.contains("on") ? hideTip() : show(); });
+    hit.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(stack.length > 1 && grp.classList.contains("on")){
+        layer++; applyLayer(); grps[stack[layer % stack.length]].show();
+      } else grp.classList.contains("on") ? hideTip() : show();
+    });
+    grps[i] = grp;
     svg.appendChild(grp);
   });
+  applyLayer();
   wrap.insertBefore(svg, tip);
 }
 function hideTip(){
