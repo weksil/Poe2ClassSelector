@@ -11,8 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://poe2db.tw"
-LANGS = {"us": "en_US", "ru": "ru_RU", "de": "de_DE", "fr": "fr_FR", "sp": "es_ES",
-         "pt": "pt_BR", "th": "th_TH", "jp": "ja_JP", "kr": "ko_KR"}
+LANGS = {"us": "en_US", "ru": "ru_RU", "de": "de_DE", "fr": "fr_FR", "es": "es_ES",
+         "br": "pt_BR", "th": "th_TH", "jp": "ja_JP", "kr": "ko_KR"}
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128 Safari/537.36"
 HI_OPEN, HI_CLOSE = "\u0001", "\u0002"
 GENERIC_KEYWORDS = set(json.loads((ROOT / "tools/generic_keywords.json").read_text(encoding="utf8")))
@@ -148,7 +148,7 @@ def choices(blk, own):
     out = []
     for li in re.findall(r"<li>(.*?)</li>", ul.group(1), re.S):
         parts = [re.sub(r"^(\s|<img[^>]*>)+", "", p) for p in re.split(r"<br\s*/?>", li)]
-        parts = [p for p in parts if norm(p) and norm(p) not in own]
+        parts = [p for p in parts if norm(p) and norm(p) not in own and not is_system(p)]
         if parts:
             out.append(f"{len(out) + 1}. " + "<br/>".join(parts))
     return out

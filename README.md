@@ -6,7 +6,7 @@
   </a>
 </p>
 
-One-page site: a roulette wheel that picks an ascendancy class and generates a character nickname. It covers both games, switched with the toggle in the header — **Path of Exile 2** (27 ascendancies, game version 1.0.0) and **Path of Exile** (21 ascendancies).
+One-page site: a roulette wheel that picks an ascendancy class and generates a character nickname. It covers both games, switched with the toggle in the header — **Path of Exile 2** (27 ascendancies, game version 1.0.1) and **Path of Exile** (21 ascendancies).
 
 - Open `index.html` in a browser, or serve the folder statically, e.g. `python -m http.server`.
 - Wheel sectors show *ascendancy + character class*; after the spin the page background switches to the class art, the drawn name rises off the hub and its own sector on the wheel is switched on — the same as the last one standing gets in a knockout run.
@@ -55,17 +55,17 @@ be the one that removes a third party for every visitor.
 
 Each game has one data file, fetched only when that game is selected.
 
-- `data/poe2.js` — 27 ascendancies, 498 tree nodes. Class names are the official translations from the pathofexile2.com locale dictionaries; trees come from the ascendancy SVG and passive list on the localized class pages of [poe2db.tw](https://poe2db.tw/us/Ascendancy_class).
+- `data/poe2.js` — 27 ascendancies, 499 tree nodes. Class names are the official translations from the pathofexile2.com locale dictionaries; trees come from the ascendancy SVG and passive list on the localized class pages of [poe2db.tw](https://poe2db.tw/us/Ascendancy_class).
 - `data/poe1.js` — 21 ascendancies, 390 tree nodes, all of it from the localized class pages of [poedb.tw](https://poedb.tw/us/Ascendancy_class).
 
 Each file holds the class list, the ascendancy and character names in 9 languages, and per tree the viewBox, node coordinates, connections and the name plus description of every node in 9 languages. System lines are left out of the node text: the internal stat ids the sites keep hidden (`max jade stacks [10]`) and the few bare untranslated identifiers they print as is (`generic_buff_aura`) — in Path of Exile 2 and 8 lines in Path of Exile. The skill cards leave out the hidden stats poe2db folds away the same way.
 
-- `data/poe2-skills/<lang>.js` — the 90 skills Path of Exile 2 ascendancy nodes grant, from the gem popups on poe2db.tw, and 53 effects with a description of their own, from its keyword popups (`k:1`, with `a` the words the node text uses for them).
+- `data/poe2-skills/<lang>.js` — the 91 skills Path of Exile 2 ascendancy nodes grant, from the gem popups on poe2db.tw, and 53 effects with a description of their own, from its keyword popups (`k:1`, with `a` the words the node text uses for them).
 - `data/poe1-skills/<lang>.js` — the 12 skills and support gems Path of Exile ascendancy nodes grant or trigger, from the gem popups on the poedb.tw skill pages, and 2 effects from its keyword popups.
 
 One file per language, so only the current one is fetched, and only once a tree that needs it is shown. A node lists its skills and effects as `[line, key]` pairs (`s` in the node text), the line being the one that names them.
 
-Where the source has no translation the page falls back to English. In Path of Exile 2 that is only the skill card of Izaro's Prototype, which poe2db does not fill in yet: it keeps the English text taken from the patch notes. For the same reason The Grand Heist lists only two of its three choices: poe2db leaves the first one, Maligaro's Perfection, empty.
+Where the source has no translation the page falls back to English. In Path of Exile 2 nothing needs that at the moment: poe2db has every skill and effect card in all 9 languages.
 
 ### Updating the data
 
@@ -81,8 +81,8 @@ Where the source has no translation the page falls back to English. In Path of E
 
 - `assets/poe2/bg/*.webp` — wide class artworks used as the page background. `assets/poe2/art/*.webp` — round ascendancy illustrations used in the result card and as the tree background. Abyssal Lich has no wide art, so its illustration serves as the background too. The wide art of the four 1.0.0 ascendancies comes from the official press kit and the class panels of the full release.
 - `assets/poe1/bg/*.webp` — the round ascendancy-screen medallion of each class, used for the tree, the result card, and as the page background where it is blown up to fill the screen, capped at three times the size it would need to fit.
-- `assets/<game>/nodes/*.webp` — passive node icons, 289 for Path of Exile 2 and 271 for Path of Exile.
-- `assets/<game>/skills/*.webp` — the icons of the granted skills, 90 for Path of Exile 2 and 12 for Path of Exile.
+- `assets/<game>/nodes/*.webp` — passive node icons, 290 for Path of Exile 2 and 271 for Path of Exile.
+- `assets/<game>/skills/*.webp` — the icons of the granted skills, 91 for Path of Exile 2 and 12 for Path of Exile.
 - `assets/<game>/ui/` — the node frames, plus the centre ornament of the Path of Exile ascendancy panel.
 
 Class names and art © Grinding Gear Games. Art hosted by poe2db.tw and poedb.tw.
